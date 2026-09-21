@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "Calculadora de Consumo Energético"
+description = "Aplicación educativa para calcular el consumo mensual de energía, estimar costos y comparar varios electrodomésticos."
+version = "1.0.0"
+id = "artifacts/calculadora-energia"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 20385
+
+[services.development]
+run = "pnpm --filter @workspace/calculadora-energia run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/calculadora-energia", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/calculadora-energia/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "20385"
+BASE_PATH = "/"
